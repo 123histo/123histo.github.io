@@ -56,6 +56,7 @@ nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
 }
 
 nav h1 {
@@ -67,6 +68,7 @@ nav ul {
     display: flex;
     list-style: none;
     gap: 24px;
+    flex-wrap: wrap;
 }
 
 nav a {
@@ -210,127 +212,87 @@ footer {
 }
 
 /* =====================
-   Адаптивность
+   АДАПТИВНОСТЬ
 ===================== */
-@media(max-width: 900px){
+
+/* Tablets */
+@media (max-width: 1000px) {
     .card-grid {
-        grid-template-columns: repeat(1, 1fr);
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+        gap: 15px;
+    }
+
+    nav ul {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+    }
+
+    nav a {
+        display: block;
+        width: 100%;
+    }
+
+    .hero {
+        padding: 60px 15px;
+    }
+
+    .hero h1 {
+        font-size: 24px;
+        line-height: 1.3;
+    }
+
+    .container {
+        padding: 20px 15px;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-bar {
+        flex-direction: column;
+    }
+
+    input, select {
+        width: 100%;
+    }
+
+    .timeline {
+        padding-left: 25px;
+    }
+
+    .timeline::before {
+        left: 10px;
+    }
+
+    .timeline-item::before {
+        left: -18px;
+    }
+
+    footer {
+        padding: 25px 15px;
+        font-size: 14px;
     }
 }
 
 </style>
 </head>
-
-<body>
-
-<nav>
-    <h1></h1>
-    <ul>
-        <li><a href="#">Главная</a></li>
-        <li><a href="#">История</a></li>
-        <li><a href="#">Философия</a></li>
-        <li><a href="#">Символы</a></li>
-        <li><a href="#">Современность</a></li>
-        <li><a href="#">Архив</a></li>
-    </ul>
-</nav>
-
-<section class="hero">
-    <h1>Религия как система идей, культуры и исторического процесса</h1>
-    <p></p>
-</section>
-
-<div class="container">
-
-    <section class="section">
-        <h2></h2>
-        <p></p>
-    </section>
-
-    <section class="section">
-        <h2></h2>
-        <div class="card-grid">
-            <div class="card">
-                <h3>История идей</h3>
-                <p>Развитие религиозных представлений во времени.</p>
-            </div>
-            <div class="card">
-                <h3>Культура</h3>
-                <p>Влияние религии на искусство, общество и традиции.</p>
-            </div>
-            <div class="card">
-                <h3>Человек</h3>
-                <p>Личностное измерение веры и философии.</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="section">
-        <h2>Интерактивная временная шкала</h2>
-
-        <div class="filter-bar">
-            <input type="text" id="searchInput" placeholder="Поиск по эпохам...">
-            <select id="formatFilter">
-                <option value="all">Все форматы</option>
-                <option value="статья">Статьи</option>
-                <option value="лекция">Лекции</option>
-                <option value="архив">Архив</option>
-            </select>
-        </div>
-
-        <div class="timeline" id="timeline">
-
-            <div class="timeline-item" data-format="статья">
-                <h3>Древний мир</h3>
-                <p>Возникновение религиозных систем и мифологий.</p>
-            </div>
-
-            <div class="timeline-item" data-format="лекция">
-                <h3>Средневековье</h3>
-                <p>Формирование теологических традиций.</p>
-            </div>
-
-            <div class="timeline-item" data-format="архив">
-                <h3>Новое время</h3>
-                <p>Реформация, философия Просвещения и модернизация.</p>
-            </div>
-
-        </div>
-    </section>
-
-</div>
-
-<footer>
-    © 2026 Цифровая библиотека идей
-</footer>
-
-<script>
-const searchInput = document.getElementById("searchInput");
-const formatFilter = document.getElementById("formatFilter");
-const items = document.querySelectorAll(".timeline-item");
-
-function filterTimeline() {
-    const searchValue = searchInput.value.toLowerCase();
-    const formatValue = formatFilter.value;
-
-    items.forEach(item => {
-        const text = item.innerText.toLowerCase();
-        const format = item.dataset.format;
-
-        const matchesSearch = text.includes(searchValue);
-        const matchesFormat = formatValue === "all" || format === formatValue;
-
-        if (matchesSearch && matchesFormat) {
-            item.style.display = "block";
-        } else {
-            item.style.display = "none";
-        }
-    });
-}
-
-searchInput.addEventListener("input", filterTimeline);
-formatFilter.addEventListener("change", filterTimeline);
-</script>
-
-</body>
-</html>
